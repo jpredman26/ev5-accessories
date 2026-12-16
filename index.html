@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>EV5 Centre Console Organiser | Made in Australia</title>
-<meta name="description" content="A slot-in centre console organiser for the Kia EV5. Keeps the smart key spot clear, adds two sunglasses compartments and dual phone holders. Free shipping Australia-wide.">
+<meta name="description" content="A slot-in centre console organiser for the Kia EV5 Air (Standard and Long Range). Keeps the smart key spot clear, adds two sunglasses compartments and dual phone holders. Free shipping Australia-wide.">
 <meta property="og:title" content="EV5 Centre Console Organiser">
 <meta property="og:description" content="Slots straight in. Smart key access kept. Two sunnies compartments and dual phone holders. Free shipping Australia-wide.">
 <meta property="og:image" content="img/organiser-top.jpg">
@@ -29,6 +29,7 @@
   .btn:hover{filter:brightness(.92)}
   .btn.disabled{opacity:.55;pointer-events:none}
   .note{color:var(--muted);font-size:.9rem;margin-top:10px}
+  .fit{display:inline-block;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin:0 0 20px;font-size:.95rem}
   .hero img{width:100%;height:auto;border-radius:14px;display:block;border:1px solid var(--line)}
   section{padding:40px 0;border-top:1px solid var(--line)}
   h2{font-size:1.6rem;margin:0 0 20px}
@@ -70,6 +71,7 @@
     <div>
       <h1>Tidy up your EV5 centre console.</h1>
       <p class="lead">A custom-fit organiser that slots straight into the Kia EV5 console. No tools, no glue, and your smart key spot stays exactly where it is.</p>
+      <p class="fit">Fits the EV5 Air Standard Range and Air Long Range.</p>
       <div class="price"><strong>$59</strong><small>AUD incl. GST, free shipping Australia-wide</small></div>
       <a class="btn js-buy" href="#" id="buy">Buy now</a>
       <p class="note">Secure checkout by Stripe. Ships in 2 to 4 business days.</p>
@@ -105,7 +107,8 @@
 
   <section>
     <h2>FAQ</h2>
-    <details><summary>Will it fit my EV5?</summary><p>It's designed for the Kia EV5 centre console sold in Australia. It drops into the console tray with no tools and comes straight back out if you ever want the original layout.</p></details>
+    <details open><summary>Which EV5 trims does it fit?</summary><p>It fits the Australian Kia EV5 Air Standard Range and Air Long Range. Other EV5 trims have a wireless charging pad in the console that gets in the way, so it won't fit those.</p></details>
+    <details><summary>How does it go in?</summary><p>It drops into the console tray with no tools and comes straight back out if you ever want the original layout.</p></details>
     <details><summary>Does it block the smart key spot?</summary><p>No. The organiser is shaped around the smart key section, so you can still place and reach your key.</p></details>
     <details><summary>What is it made from?</summary><p>It's 3D printed in Australia from tough, heat-tolerant filament chosen for hot car interiors. Each one is printed to order, so you may see fine print lines on the surface.</p></details>
     <details><summary>How long does delivery take?</summary><p>We print and dispatch within 2 to 4 business days. Australia Post Parcel Post then usually takes 2 to 6 business days, depending on where you are. You'll get tracking by email.</p></details>
@@ -128,7 +131,7 @@
 
 <script>
   // Settings: paste the Stripe Payment Link and a contact email here.
-  var STRIPE_PAYMENT_LINK = "";   // e.g. "https://buy.stripe.com/xxxx"
+  var STRIPE_PAYMENT_LINK = "https://buy.stripe.com/test_00w28qfTH4Kifam6SPfjG00";   // TEST MODE link: swap for the live link before launch
   var CONTACT_EMAIL = "";         // e.g. "hello@example.com"
 
   document.getElementById("yr").textContent = new Date().getFullYear();
