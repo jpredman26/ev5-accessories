@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ev5accessories.com.au/sitemap.xml
