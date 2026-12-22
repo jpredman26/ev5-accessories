@@ -58,6 +58,12 @@
    "email": "hello@ev5accessories.com.au",
    "url": "https://ev5accessories.com.au/"
   },
+  "hasMerchantReturnPolicy": {
+   "@type": "MerchantReturnPolicy",
+   "applicableCountry": "AU",
+   "returnPolicyCategory": "https://schema.org/MerchantReturnNotPermitted",
+   "merchantReturnLink": "https://ev5accessories.com.au/#returns"
+  },
   "shippingDetails": {
    "@type": "OfferShippingDetails",
    "shippingRate": {
@@ -139,6 +145,14 @@
    "acceptedAnswer": {
     "@type": "Answer",
     "text": "Not yet. We ship to Australian addresses only."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can I return it?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Each organiser is printed to order, so we can't take change-of-mind returns. If yours arrives faulty or damaged, email hello@ev5accessories.com.au and we'll refund or replace it, which is your right under Australian Consumer Law."
    }
   }
  ]
@@ -249,6 +263,7 @@
     <details><summary>What is it made from?</summary><p>It's 3D printed in Australia from tough, heat-tolerant filament chosen for hot car interiors. Each one is printed to order, so you may see fine print lines on the surface.</p></details>
     <details><summary>How long does delivery take?</summary><p>We print and dispatch within 2 to 4 business days. Australia Post Parcel Post then usually takes 2 to 6 business days, depending on where you are. You'll get tracking by email.</p></details>
     <details><summary>Do you ship overseas?</summary><p>Not yet. We ship to Australian addresses only.</p></details>
+    <details id="returns"><summary>Can I return it?</summary><p>Each organiser is printed to order, so we can't take change-of-mind returns. If yours arrives faulty or damaged, email <a href="mailto:hello@ev5accessories.com.au">hello@ev5accessories.com.au</a> and we'll refund or replace it, which is your right under Australian Consumer Law.</p></details>
   </section>
 
   <section class="cta" id="contact">
@@ -261,6 +276,7 @@
 <footer>
   <div class="wrap">
     <p>Independent accessory. Not affiliated with or endorsed by Kia. "Kia" and "EV5" are used only to describe vehicle fit.</p>
+    <p><a href="#returns">Returns and refunds</a></p>
     <p>© <span id="yr"></span> EV5 Console Organiser</p>
   </div>
 </footer>
@@ -275,6 +291,12 @@
     if (STRIPE_PAYMENT_LINK) { b.href = STRIPE_PAYMENT_LINK; }
     else { b.classList.add("disabled"); b.textContent = "Coming soon"; b.removeAttribute("href"); }
   });
+  function openFromHash() {
+    var t = location.hash && document.getElementById(location.hash.slice(1));
+    if (t && t.tagName === "DETAILS") { t.open = true; }
+  }
+  openFromHash();
+  window.addEventListener("hashchange", openFromHash);
   var c = document.querySelector(".js-contact");
   if (CONTACT_EMAIL) {
     c.innerHTML = 'Questions about fit? Email <a href="mailto:' + CONTACT_EMAIL + '">' + CONTACT_EMAIL + '</a>';
